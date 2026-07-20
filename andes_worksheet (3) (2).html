@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit 7 — Survival in the Andes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap');
+
+  :root{
+    --navy:#16233A;
+    --navy-deep:#0D1626;
+    --ice:#B9D4E3;
+    --ice-pale:#EAF2F6;
+    --snow:#F7F9FB;
+    --ember:#E2703A;
+    --ember-dark:#C05A28;
+    --slate:#4C5A6E;
+    --ok:#3E8E5A;
+    --line:#D9E3E9;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    font-family:'Bitter',serif;
+    color:var(--navy);
+  }
+
+  /* ---------- Header / hero ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg,#0D1626 0%,#16233A 55%,#22344E 100%);
+    padding:56px 24px 90px;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero svg.peaks{
+    position:absolute; bottom:0; left:0; width:100%; height:120px; opacity:0.9;
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Barlow Condensed',sans-serif;
+    letter-spacing:0.35em;
+    font-size:12px;
+    color:var(--ice);
+    text-transform:uppercase;
+    margin:0 0 10px;
+  }
+  .hero h1{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px,6vw,52px);
+    color:var(--snow);
+    margin:0 0 8px;
+    letter-spacing:0.01em;
+  }
+  .hero p.sub{
+    color:var(--ice);
+    font-style:italic;
+    font-size:15px;
+    margin:0;
+  }
+  .date-badge{
+    display:inline-block;
+    margin-top:20px;
+    padding:6px 16px;
+    border:1px solid rgba(185,212,227,0.4);
+    border-radius:100px;
+    color:var(--ice-pale);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+  }
+
+  /* ---------- Layout shell ---------- */
+  .shell{
+    max-width:900px;
+    margin:-56px auto 0;
+    padding:0 20px 80px;
+    position:relative;
+    z-index:2;
+  }
+  .card{
+    background:var(--snow);
+    border-radius:6px;
+    box-shadow:0 20px 50px rgba(13,22,38,0.35);
+    padding:40px 44px;
+    margin-bottom:28px;
+  }
+  @media(max-width:600px){
+    .card{padding:26px 20px;}
+  }
+
+  /* ---------- Ascent progress tracker ---------- */
+  .ascent-wrap{
+    position:sticky; top:12px; z-index:10;
+    max-width:900px; margin:0 auto; padding:0 20px;
+  }
+  .ascent{
+    background:var(--navy);
+    border-radius:6px;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 10px 30px rgba(13,22,38,0.4);
+  }
+  .ascent-label{
+    font-family:'Barlow Condensed',sans-serif;
+    color:var(--ice-pale);
+    font-size:13px;
+    letter-spacing:0.06em;
+    white-space:nowrap;
+  }
+  .ascent-track{
+    flex:1;
+    position:relative;
+    height:34px;
+  }
+  .ascent-track svg{width:100%;height:100%;display:block;}
+  #climber{
+    position:absolute; top:-6px;
+    transition:left 0.5s ease;
+    font-size:20px;
+    transform:translateX(-50%);
+  }
+  .ascent-count{
+    font-family:'Barlow Condensed',sans-serif;
+    color:var(--ember);
+    font-weight:700;
+    font-size:15px;
+    white-space:nowrap;
+  }
+
+  /* ---------- Reading passage ---------- */
+  .passage-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:22px;
+    letter-spacing:0.03em;
+    margin:0 0 4px;
+    border-bottom:3px solid var(--ember);
+    display:inline-block;
+    padding-bottom:6px;
+  }
+  .passage{
+    margin-top:22px;
+    font-size:16.5px;
+    line-height:1.75;
+    color:#243447;
+  }
+  .passage p{margin:0 0 18px;}
+  .passage p:first-of-type::first-letter{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:52px;
+    font-weight:700;
+    color:var(--ember);
+    float:left;
+    line-height:0.8;
+    padding-right:8px;
+    padding-top:6px;
+  }
+  .quote-line{
+    font-style:italic;
+    color:var(--ember-dark);
+  }
+
+  /* ---------- Questions ---------- */
+  .q-section-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:22px;
+    letter-spacing:0.03em;
+    margin:0 0 22px;
+    border-bottom:3px solid var(--ember);
+    display:inline-block;
+    padding-bottom:6px;
+  }
+  .q-block{
+    margin-bottom:26px;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--line);
+  }
+  .q-block:last-child{border-bottom:none;}
+  .q-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;height:26px;
+    background:var(--navy);
+    color:var(--snow);
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    border-radius:50%;
+    margin-right:10px;
+  }
+  .q-text{
+    font-size:15.5px;
+    line-height:1.55;
+    color:var(--navy);
+  }
+  .q-answer-row{
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .q-lead{
+    font-size:15px;
+    color:var(--slate);
+  }
+  input.blank{
+    font-family:'Bitter',serif;
+    font-size:15px;
+    border:none;
+    border-bottom:2px solid var(--ice);
+    background:transparent;
+    padding:4px 4px;
+    flex:1;
+    min-width:160px;
+    color:var(--navy);
+    outline:none;
+    transition:border-color 0.2s;
+  }
+  input.blank:focus{border-color:var(--ember);}
+  input.blank.correct{border-color:var(--ok); background:rgba(62,142,90,0.08);}
+  input.blank.incorrect{border-color:#C0392B; background:rgba(192,57,43,0.06);}
+  textarea.blank{
+    font-family:'Bitter',serif;
+    font-size:15px;
+    width:100%;
+    min-height:70px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:10px 12px;
+    margin-top:10px;
+    resize:vertical;
+    outline:none;
+    color:var(--navy);
+  }
+  textarea.blank:focus{border-color:var(--ember);}
+
+  .feedback{
+    display:none;
+    margin-top:8px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding:6px 10px;
+    border-radius:4px;
+  }
+  .feedback.show{display:inline-block;}
+  .feedback.right{background:rgba(62,142,90,0.12); color:var(--ok);}
+  .feedback.wrong{background:rgba(192,57,43,0.1); color:#C0392B;}
+
+  .sub-item{margin:8px 0 8px 34px;}
+  .roman{font-family:'Barlow Condensed',sans-serif; color:var(--ember); font-weight:600; margin-right:6px;}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    margin:34px 0 10px;
+    flex-wrap:wrap;
+  }
+  button{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;
+    letter-spacing:0.05em;
+    font-size:15px;
+    padding:12px 26px;
+    border-radius:100px;
+    border:none;
+    cursor:pointer;
+    transition:transform 0.15s, box-shadow 0.15s;
+  }
+  button:hover{transform:translateY(-1px);}
+  #checkBtn{
+    background:var(--ember);
+    color:var(--snow);
+    box-shadow:0 8px 20px rgba(226,112,58,0.35);
+  }
+  #resetBtn{
+    background:transparent;
+    color:var(--navy);
+    border:1.5px solid var(--slate);
+  }
+  .footnote{
+    text-align:center;
+    color:var(--ice);
+    font-size:12px;
+    font-family:'Barlow Condensed',sans-serif;
+    letter-spacing:0.05em;
+    padding-bottom:30px;
+  }
+
+  .summit-msg{
+    display:none;
+    text-align:center;
+    background:linear-gradient(135deg,var(--navy),#22344E);
+    color:var(--snow);
+    border-radius:6px;
+    padding:26px;
+    margin-bottom:28px;
+    font-family:'Barlow Condensed',sans-serif;
+  }
+  .summit-msg.show{display:block;}
+  .summit-msg .big{font-size:26px; font-weight:700; color:var(--ember); margin-bottom:6px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="eyebrow">Unit 7 · Reading Comprehension</p>
+  <h1>Survival in the Andes</h1>
+  <p class="sub">Friday, October 13th, 1972 — the story of the men who walked out of the mountains</p>
+  <div class="date-badge" style="display:inline-flex; gap:14px; align-items:center;">
+    <span>Name: <input id="studentName" type="text" placeholder="your name" style="background:transparent;border:none;border-bottom:1px solid rgba(185,212,227,0.5);color:#F7F9FB;font-family:'Bitter',serif;font-size:13px;padding:2px 4px;width:130px;outline:none;"></span>
+    <span>Class: <input id="studentClass" type="text" placeholder="class" style="background:transparent;border:none;border-bottom:1px solid rgba(185,212,227,0.5);color:#F7F9FB;font-family:'Bitter',serif;font-size:13px;padding:2px 4px;width:80px;outline:none;"></span>
+  </div>
+  <svg class="peaks" viewBox="0 0 900 120" preserveAspectRatio="none">
+    <polygon points="0,120 0,70 100,20 180,60 260,10 340,55 420,25 500,65 580,15 660,58 740,22 820,60 900,30 900,120" fill="#EAF2F6" opacity="0.08"/>
+    <polygon points="0,120 0,90 120,45 220,80 320,35 420,75 520,40 620,85 720,50 820,80 900,55 900,120" fill="#F7F9FB" opacity="0.15"/>
+  </svg>
+</div>
+
+<div class="ascent-wrap">
+  <div class="ascent">
+    <span class="ascent-label">THE CLIMB OUT</span>
+    <div class="ascent-track">
+      <svg viewBox="0 0 600 34" preserveAspectRatio="none">
+        <polyline points="0,30 60,28 120,18 180,22 240,10 300,16 360,6 420,12 480,4 540,10 600,2"
+          fill="none" stroke="#3A4C68" stroke-width="3"/>
+        <polyline id="ascentFill" points="0,30" fill="none" stroke="#E2703A" stroke-width="3"/>
+      </svg>
+      <div id="climber">🥾</div>
+    </div>
+    <span class="ascent-count" id="ascentCount">0 / 13 answered</span>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="card">
+    <h2 class="passage-title">The Story</h2>
+    <div class="passage">
+      <p>On Friday, October 13, 1972, a plane that had been flying from Uruguay to Chile with 45 people on board crashed into a mountain in the Andes. How some of the passengers managed to live is one of the great survival stories.</p>
+      <p>Twenty-nine people died in the crash and in the weeks following it. On the mountain, it was freezing cold and the survivors stayed inside the crashed plane to stay warm. They had very little food and were in very great danger while they waited for a rescue team. After 11 days on the mountain, they found a small radio on the plane and they heard the news that the rescue teams had stopped searching for them. All hope was gone. They were alone and terrified.</p>
+      <p>Days became weeks. Two months after the crash, after they had waited for summer to arrive, three of the passengers, Roberto Canessa, Nando Parrado and Antonio Vizintin, left to search for help. Each man wore three pairs of socks, with a plastic bag around each foot to keep the water out, boots, four pairs of trousers and four jumpers. Many of the clothes were from the people who had died in the crash. They also took with them a large sleeping bag that they had made. Only they could save the others now.</p>
+      <p>How did these brave young men cope with the journey? None of them had climbed mountains before and it was hard. They climbed very dangerous, icy peaks, trying to reach the top of the mountain. Some days later, exhausted and cold, they reached it. They had imagined this moment for days. On the other side of the mountain, they wanted to see a valley below that would take them out of the mountains. But instead of a valley, they saw more of the same snowy peaks. Lots of them. They weren't near the end of the mountains; they were in the middle of them. What could they do now?</p>
+      <p>They continued their journey. As they walked, the area around them slowly began to change. The men discovered a small river; the sun was warmer. After a few days of walking, the snow had disappeared completely and flowers were everywhere. <span class="quote-line">"This is the valley," Canessa said excitedly. "This is the way out!"</span></p>
+      <p>Soon, they saw a few cans on the ground and some farm animals in a field. They knew there must be people somewhere nearby. On December 21st, after ten days, the exhausted men reached the town of Los Maitenes in Chile, and a rescue team went to save the other passengers high up in the Andes.</p>
+      <p>What had happened to them? Fortunately, they had all survived as they waited for the others to get help. The memories of the crash in the Andes would be with them forever, but their ordeal was over. They had made it out — alive.</p>
+    </div>
+  </div>
+
+  <div class="summit-msg" id="summitMsg">
+    <div class="big">🏔 You reached the town of Los Maitenes!</div>
+    <div>All questions answered — check your work below to see how you did.</div>
+  </div>
+
+  <div class="card">
+    <h2 class="q-section-title">Questions</h2>
+
+    <div class="q-block">
+      <span class="q-num">1</span><span class="q-text">Why did the survivors feel alone and terrified after they found the small radio?</span>
+      <div class="q-answer-row">
+        <span class="q-lead">Because they heard that the rescue team</span>
+        <input class="blank short" data-q="1" data-key="stop,search" placeholder="max 5 words…">
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">2</span><span class="q-text">Why did the survivors wear a plastic bag around each foot?</span>
+      <div class="q-answer-row">
+        <input class="blank short" data-q="2" data-key="water,out" placeholder="max 5 words…" style="flex:1;">
+      </div>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">3</span><span class="q-text">From whom did the survivors get the clothes?</span>
+      <div class="q-answer-row">
+        <span class="q-lead">From</span>
+        <input class="blank short" data-q="3" data-key="people,died" placeholder="max 5 words…">
+        <span class="q-lead">in the crash.</span>
+      </div>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">4</span><span class="q-text">In the third paragraph, after a few days of climbing, what did the survivors see instead of a valley?</span>
+      <div class="q-answer-row">
+        <span class="q-lead">They saw more</span>
+        <input class="blank short" data-q="4" data-key="snowy,peaks" placeholder="max 5 words…" style="flex:1;">
+      </div>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">5</span><span class="q-text">In the sixth paragraph, what did the survivors see that indicated there must be people somewhere nearby?</span>
+      <div class="sub-item"><span class="roman">i.</span><input class="blank short" data-q="5a" data-key="few,cans" placeholder="max 5 words…" style="width:60%;"></div>
+      <div class="sub-item"><span class="roman">ii.</span><input class="blank short" data-q="5b" data-key="farm,animals" placeholder="max 5 words…" style="width:60%;"></div>
+      <div class="feedback" id="fb5"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">6</span><span class="q-text">Find a word in the text that is a synonym of:</span>
+      <div class="sub-item"><span class="roman">i.</span> save: <input class="blank" data-q="6a" data-key="rescue" placeholder="…" style="width:50%;"></div>
+      <div class="sub-item"><span class="roman">ii.</span> very tired: <input class="blank" data-q="6b" data-key="exhaust" placeholder="…" style="width:50%;"></div>
+      <div class="sub-item"><span class="roman">iii.</span> luckily: <input class="blank" data-q="6c" data-key="fortunate" placeholder="…" style="width:50%;"></div>
+      <div class="sub-item"><span class="roman">iv.</span> nightmare / painful experience: <input class="blank" data-q="6d" data-key="ordeal" placeholder="…" style="width:50%;"></div>
+      <div class="feedback" id="fb6"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">7</span><span class="q-text">How would you feel if you were one of the Andes survivors? Why?</span>
+      <textarea class="blank" data-q="7" placeholder="Write your response here…"></textarea>
+    </div>
+
+    <div class="q-block">
+      <span class="q-num">8</span><span class="q-text">If today were the last day of your life, what would you do? What would you regret?</span>
+      <textarea class="blank" data-q="8" placeholder="Write your response here…"></textarea>
+    </div>
+
+    <div class="controls">
+      <button id="checkBtn">Check my answers</button>
+      <button id="resetBtn">Clear worksheet</button>
+      <button id="submitBtn" style="background:var(--navy);color:var(--snow);box-shadow:0 8px 20px rgba(22,35,58,0.35);">Submit to Teacher</button>
+    </div>
+    <p id="submitNote" style="text-align:center;font-size:12.5px;color:var(--slate);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.03em;"></p>
+  </div>
+
+  <p class="footnote">QUESTIONS 1–6: ANSWER IN 5 WORDS OR FEWER. QUESTIONS 7 & 8 ARE PERSONAL RESPONSES — THERE'S NO SINGLE RIGHT ANSWER, SO THEY AREN'T MARKED.</p>
+</div>
+
+<script>
+  const gradableInputs = Array.from(document.querySelectorAll('input.blank'));
+  const allInputs = Array.from(document.querySelectorAll('.blank'));
+  const total = allInputs.length; // 11 inputs + 2 textareas = 13
+
+  function updateProgress(){
+    const filled = allInputs.filter(el => el.value.trim().length > 0).length;
+    document.getElementById('ascentCount').textContent = filled + ' / ' + total + ' answered';
+    const pct = filled / total;
+    const track = document.querySelector('.ascent-track svg');
+    const pathLen = 600;
+    const climberX = 2 + pct * 596;
+    document.getElementById('climber').style.left = climberX + 'px';
+
+    // build a fill polyline approximating the base path up to pct
+    const basePoints = [[0,30],[60,28],[120,18],[180,22],[240,10],[300,16],[360,6],[420,12],[480,4],[540,10],[600,2]];
+    const targetX = pct * 600;
+    let filledPts = [];
+    for(const [x,y] of basePoints){
+      if(x <= targetX) filledPts.push(x+','+y);
+      else break;
+    }
+    if(filledPts.length < basePoints.length){
+      // interpolate the crossing point
+      let i = filledPts.length;
+      if(i > 0 && i < basePoints.length){
+        const [x0,y0] = basePoints[i-1];
+        const [x1,y1] = basePoints[i];
+        const t = (targetX - x0) / (x1 - x0 || 1);
+        const y = y0 + t*(y1-y0);
+        filledPts.push(targetX.toFixed(1)+','+y.toFixed(1));
+      }
+    }
+    if(filledPts.length === 0) filledPts.push('0,30');
+    document.getElementById('ascentFill').setAttribute('points', filledPts.join(' '));
+
+    document.getElementById('summitMsg').classList.toggle('show', filled === total);
+  }
+
+  document.querySelectorAll('input.short').forEach(el => {
+    el.addEventListener('input', () => {
+      const words = el.value.split(/\s+/).filter(Boolean);
+      if(words.length > 5){
+        el.value = words.slice(0,5).join(' ');
+      }
+    });
+  });
+
+  allInputs.forEach(el => el.addEventListener('input', updateProgress));
+
+  document.getElementById('checkBtn').addEventListener('click', () => {
+    gradableInputs.forEach(el => {
+      const keys = (el.dataset.key || '').split(',').map(k=>k.trim()).filter(Boolean);
+      const val = el.value.trim().toLowerCase();
+      el.classList.remove('correct','incorrect');
+      if(!val){ return; }
+      const hit = keys.some(k => val.includes(k));
+      el.classList.add(hit ? 'correct' : 'incorrect');
+    });
+
+    // group feedback per question block (5 and 6 have sub-parts)
+    const groups = {
+      fb1: ['1'], fb2: ['2'], fb3: ['3'], fb4: ['4'],
+      fb5: ['5a','5b'], fb6: ['6a','6b','6c','6d']
+    };
+    Object.entries(groups).forEach(([fbId, qids]) => {
+      const fb = document.getElementById(fbId);
+      const els = qids.map(id => document.querySelector('[data-q="'+id+'"]'));
+      const answered = els.every(el => el.value.trim().length > 0);
+      if(!answered){
+        fb.className = 'feedback';
+        return;
+      }
+      const allRight = els.every(el => el.classList.contains('correct'));
+      fb.textContent = allRight ? '✓ Nice work — that matches the text.' : '✗ Not quite — re-read that part of the story and try again.';
+      fb.className = 'feedback show ' + (allRight ? 'right' : 'wrong');
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    allInputs.forEach(el => { el.value=''; el.classList.remove('correct','incorrect'); });
+    document.querySelectorAll('.feedback').forEach(f => f.className = 'feedback');
+    updateProgress();
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const val = q => (document.querySelector('[data-q="'+q+'"]')?.value || '').trim();
+    const name = document.getElementById('studentName').value.trim();
+    const klass = document.getElementById('studentClass').value.trim();
+
+    if(!name || !klass){
+      document.getElementById('submitNote').textContent = 'Please fill in your Name and Class at the top before submitting.';
+      document.getElementById('submitNote').style.color = '#C0392B';
+      return;
+    }
+
+    const synonyms = ['6a','6b','6c','6d'].map(val).filter(Boolean).join('; ');
+
+    const params = new URLSearchParams({
+      'usp': 'pp_url',
+      'entry.1908789289': name,
+      'entry.182546771': klass,
+      'entry.307057298': val('1'),
+      'entry.1912930449': val('2'),
+      'entry.1203351444': val('3'),
+      'entry.1140214847': val('4'),
+      'entry.935458221': val('5a'),
+      'entry.1319382924': val('5b'),
+      'entry.1551299318': synonyms,
+      'entry.370063531': val('7'),
+      'entry.1566230199': val('8')
+    });
+
+    const base = 'https://docs.google.com/forms/d/e/1FAIpQLSetD5VXYsqjOy77_hGqLch6UcyaQJMFd2_-Ye5ez_pjv1Ymzw/viewform';
+    window.open(base + '?' + params.toString(), '_blank');
+
+    document.getElementById('submitNote').textContent = 'Opening the submission form in a new tab — just click Submit there to finish.';
+    document.getElementById('submitNote').style.color = 'var(--slate)';
+  });
+
+  updateProgress();
+</script>
+
+</body>
+</html>
